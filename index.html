@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIDI's Super Cool Compliment Page</title>
+<style>
+    /* General vibes */
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(to bottom right, #ffc0cb, #ff69b4);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 3rem;
+        text-shadow: 2px 2px 5px #ff69b4;
+        margin-top: 20px;
+    }
+
+    p.description {
+        font-size: 1.5rem;
+        margin: 10px auto 30px;
+        max-width: 600px;
+    }
+
+    /* Glitter effect */
+    .glitter {
+        animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+        0%,100% { text-shadow: 0 0 5px #fff, 0 0 10px #ff69b4, 0 0 20px #ff69b4; }
+        50% { text-shadow: 0 0 2px #fff, 0 0 5px #ff1493, 0 0 10px #ff69b4; }
+    }
+
+    /* Compliment form */
+    .form-container {
+        background: rgba(255, 192, 203, 0.8);
+        border: 2px dashed #ff69b4;
+        padding: 20px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 400px;
+        margin: 0 auto 30px;
+    }
+
+    input, textarea, button {
+        width: 90%;
+        padding: 10px;
+        margin: 5px 0;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    button {
+        background: #ff69b4;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Compliments window */
+    .compliments-window {
+        background: rgba(255, 182, 193, 0.6);
+        border: 2px solid #ff1493;
+        border-radius: 20px;
+        padding: 20px;
+        width: 90%;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        min-height: 200px;
+        overflow-y: auto;
+    }
+
+    .compliment {
+        background: rgba(255, 105, 180, 0.4);
+        margin: 5px 0;
+        padding: 10px;
+        border-radius: 10px;
+        text-align: left;
+        font-size: 1.1rem;
+    }
+
+    /* Pixel emoji and cat hearts decorations */
+    .decor {
+        position: absolute;
+        font-size: 2rem;
+        animation: float 5s infinite linear;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg);}
+        50% { transform: translateY(-20px) rotate(20deg);}
+        100% { transform: translateY(0px) rotate(-20deg);}
+    }
+
+</style>
+</head>
+<body>
+
+<h1 class="glitter">Hi! I'm DIDI 💖✨</h1>
+<p class="description">I'm a super cool bimbo lovely girl! Want to send me a compliment? Fill the form below and your message will appear for everyone!</p>
+
+<div class="form-container">
+    <input type="text" id="name" placeholder="Your name">
+    <textarea id="message" rows="3" placeholder="Your compliment..."></textarea>
+    <button onclick="sendCompliment()">Send 💌</button>
+</div>
+
+<div class="compliments-window" id="complimentsWindow">
+    <!-- Compliments appear here -->
+</div>
+
+<!-- Floating pixel emojis -->
+<div class="decor" style="top:50px; left:20px;">🐱</div>
+<div class="decor" style="top:100px; left:200px;">💖</div>
+<div class="decor" style="top:150px; left:400px;">✨</div>
+<div class="decor" style="top:200px; left:600px;">😻</div>
+
+<script>
+    function sendCompliment() {
+        const name = document.getElementById('name').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if(name === '' || message === '') {
+            alert('Please enter your name and a compliment!');
+            return;
+        }
+
+        const complimentWindow = document.getElementById('complimentsWindow');
+        const newCompliment = document.createElement('div');
+        newCompliment.className = 'compliment';
+        newCompliment.innerHTML = `<strong>${name}:</strong> ${message} 💖`;
+        complimentWindow.appendChild(newCompliment);
+
+        // Clear input fields
+        document.getElementById('name').value = '';
+        document.getElementById('message').value = '';
+
+        // Scroll to bottom
+        complimentWindow.scrollTop = complimentWindow.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
